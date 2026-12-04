@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medicross Nampula</title>
+<meta name="description" content="Consultório Médico Medicross, Nampula: clínica geral, 15 especialidades, laboratório de análises clínicas, ecografia, ECG e espirometria. Explore o corpo humano em 3D e marque online.">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Medicross: the logo's blues on clinical ice-white, with one deep-navy chapter where a holographic body maps symptoms to specialties. Ruled panels everywhere else. */
+  --navy:#072a57;
+  --navy-deep:#051d3d;
+  --blue:#1662a0;
+  --blue-bright:#2f7fc1;
+  --sky:#dbeaf8;
+  --ice:#f3f8fd;
+  --ink:#0d2340;
+  --muted:#4a6280;
+  --line:#cfdeee;
+  --holo:#bfe3ff;
+  --ok:#1f8a5b;
+  --warn:#b4471c;
+  --font-display:"Ubuntu","Trebuchet MS",system-ui,sans-serif;
+  --font-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --ease:cubic-bezier(.22,.8,.24,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--ice);color:var(--ink);font:400 17px/1.6 var(--font-body);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+  radial-gradient(1100px 700px at 88% -10%,#cfe3f7 0%,transparent 60%),
+  radial-gradient(900px 600px at -10% 45%,#e4effa 0%,transparent 60%),
+  linear-gradient(180deg,#f6fafe 0%,#eef5fc 100%)}
+img{max-width:100%;display:block}
+a{color:var(--blue)}
+h1,h2,h3{font-family:var(--font-display);color:var(--navy);text-wrap:balance;margin:0;letter-spacing:-.015em}
+h1{font-size:clamp(2.3rem,5.2vw,4rem);line-height:1.04;font-weight:700}
+h2{font-size:clamp(1.85rem,3.6vw,2.75rem);line-height:1.1;font-weight:700}
+h3{font-size:1.15rem;line-height:1.25;font-weight:500}
+p{margin:0}
+:focus-visible{outline:3px solid var(--blue-bright);outline-offset:3px;border-radius:6px}
+
+#scene{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;z-index:-1;pointer-events:none;display:block}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+section{position:relative;padding:92px 0}
+.lead{font-size:1.15rem;color:var(--muted);max-width:58ch}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:999px;border:0;background:var(--blue);color:#fff;font:600 1rem/1 var(--font-body);text-decoration:none;cursor:pointer;box-shadow:0 10px 22px -12px rgba(22,98,160,.9);transition:transform .3s var(--ease),background-color .2s}
+.btn:hover{transform:translateY(-2px);background:var(--blue-bright)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.ghost{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{background:var(--ice)}
+.btn.wa{background:#1f8a5b;box-shadow:0 10px 22px -12px rgba(31,138,91,.9)}
+.btn.wa:hover{background:#23a068}
+.btn.light{background:#fff;color:var(--navy);box-shadow:none}
+.btn.light:hover{background:var(--sky)}
+.btn.sm{padding:10px 16px;font-size:.93rem}
+.btn[aria-disabled="true"]{opacity:.6}
+.btn svg{width:20px;height:20px;flex:none}
+.textbtn{background:none;border:0;padding:4px 0;font:600 .95rem/1.2 var(--font-body);color:var(--blue);cursor:pointer;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;text-align:left}
+.textbtn:hover{color:var(--navy)}
+
+/* utility bar */
+.topbar{background:var(--navy-deep);color:#c9dcf0;font-size:.9rem}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:40px;flex-wrap:wrap}
+.topbar .grp{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.topbar a{color:#fff;text-decoration:none;font-weight:600}
+.topbar a:hover{text-decoration:underline}
+.topbar .urg{display:inline-flex;align-items:center;gap:8px}
+.topbar .urg i{width:8px;height:8px;border-radius:50%;background:#ff7b6b;box-shadow:0 0 0 4px rgba(255,123,107,.18)}
+@media (max-width:760px){.topbar .hide-m{display:none}}
+
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:rgba(246,250,254,.97);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--navy)}
+.brand img{width:44px;height:44px}
+.brand b{font:700 1.25rem/1 var(--font-display);display:block}
+.brand small{font-size:.82rem;color:var(--muted)}
+nav.links{display:flex;gap:24px}
+nav.links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.97rem;position:relative;padding:6px 0}
+nav.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+nav.links a:hover::after,nav.links a.on::after{transform:scaleX(1)}
+.top .btn{padding:11px 18px;font-size:.95rem}
+@media (max-width:1080px){nav.links{display:none}}
+@media (max-width:480px){.brand small{display:none}.top .btn{padding:10px 14px}}
+
+/* hero */
+.hero{padding:48px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:24px}
+.hero-copy{display:grid;gap:24px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.qa{display:grid;grid-template-columns:1fr;gap:4px;align-content:start;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:16px;text-decoration:none;color:var(--ink);transition:border-color .25s,box-shadow .3s,transform .3s var(--ease)}
+.qa:hover{border-color:var(--blue-bright);box-shadow:0 16px 30px -22px rgba(7,42,87,.6);transform:translateY(-2px)}
+.qa .ic{margin-bottom:8px;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--ice);color:var(--blue)}
+.qa.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.qa.primary .ic{background:rgba(255,255,255,.15);color:#fff}
+.qa.primary small{color:#d4e6f8}
+.qa.wa .ic{background:#e6f5ee;color:#1f8a5b}
+.qa svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qa b{font:500 1.02rem/1.2 var(--font-display)}
+.qa small{font-size:.86rem;color:var(--muted);line-height:1.3}
+@media (max-width:640px){.quick{grid-template-columns:1fr}.qa{grid-template-columns:auto 1fr;gap:2px 12px;align-items:center}.qa .ic{grid-row:1/3;margin:0}}
+.facts-row{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:9px;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:.93rem}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(31,138,91,.15)}
+.hero-stage{position:relative;min-height:470px}
+.hero-stage .fallback{display:none}
+.no-gl .hero-stage .fallback{display:block;position:absolute;inset:0;margin:auto;width:min(340px,80%);height:auto;top:50%;transform:translateY(-50%)}
+.seal{position:absolute;right:4%;bottom:4%;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:0 18px 40px -24px rgba(7,42,87,.5);display:flex;gap:12px;align-items:center;max-width:280px}
+.seal svg{width:34px;height:34px;flex:none}
+.seal b{display:block;font-family:var(--font-display);color:var(--navy);font-size:.98rem;line-height:1.25;font-weight:500}
+@media (max-width:860px){
+  .hero{padding:4px 0 32px}
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-stage{order:-1;min-height:min(72vw,340px)}
+  .seal{display:none}
+}
+
+/* finder */
+.finder-wrap{padding:0 0 24px;position:relative;z-index:5}
+.finder{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 60px -40px rgba(7,42,87,.55);padding:18px 20px;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center}
+.finder .ic{width:46px;height:46px;border-radius:14px;background:var(--navy);display:grid;place-items:center}
+.finder .ic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round}
+.finder label{font:500 1.05rem/1.2 var(--font-display);color:var(--navy)}
+.finder input{grid-column:2;width:100%;border:0;border-bottom:1.5px solid var(--line);border-radius:0;padding:8px 0 10px;font:inherit;font-size:1.1rem;color:var(--ink);background:transparent;outline:none;transition:border-color .25s}
+.finder input:focus{border-color:var(--blue)}
+.finder .hints{grid-column:2;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.9rem;color:var(--muted)}
+.finder .hints button{background:none;border:0;padding:0;font:inherit;color:var(--blue);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.results{position:absolute;left:20px;right:20px;top:calc(100% - 8px);background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 60px -30px rgba(7,42,87,.5);padding:6px;list-style:none;margin:0;max-height:360px;overflow:auto;z-index:10}
+.results[hidden]{display:none}
+.results li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;cursor:pointer}
+.results li[aria-selected="true"],.results li:hover{background:var(--ice)}
+.results li b{font-weight:600}
+.results li small{color:var(--muted);font-size:.84rem;white-space:nowrap}
+.results .empty{color:var(--muted);cursor:default}
+
+/* section heads */
+.head{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:end;margin-bottom:36px}
+.head .txt{display:grid;gap:14px}
+.anchor-slot{min-height:170px}
+@media (max-width:860px){.head{grid-template-columns:1fr}.head .anchor-slot{display:none}}
+
+/* ---------- anatomy ---------- */
+.anatomy{background:radial-gradient(900px 600px at 50% 40%,#0c3d73 0%,transparent 70%),radial-gradient(700px 500px at 100% 100%,#0a3360 0%,transparent 70%),var(--navy-deep);color:#e6f1fb;overflow:hidden}
+.anatomy::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(191,227,255,.08) 1.2px,transparent 1.3px);background-size:30px 30px;pointer-events:none}
+.anatomy h2{color:#fff}
+.anatomy .lead{color:#a9c6e4}
+.anat-grid{position:relative;display:grid;grid-template-columns:230px minmax(0,1fr) 370px;gap:24px;align-items:center}
+.anat-list{display:grid;gap:2px;list-style:none;margin:0;padding:0}
+.anat-list button{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;border-radius:10px;padding:9px 12px;font:500 .98rem/1.2 var(--font-body);color:#bcd6f0;text-align:left;cursor:pointer;transition:background-color .25s,color .25s}
+.anat-list button::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.5;flex:none;transition:transform .3s var(--ease),opacity .3s}
+.anat-list button:hover{background:rgba(191,227,255,.07);color:#fff}
+.anat-list button[aria-pressed="true"]{background:rgba(127,208,255,.14);color:#fff}
+.anat-list button[aria-pressed="true"]::before{opacity:1;transform:scale(1.5);background:#7fd0ff}
+.anat-stage{position:relative;height:min(80vh,760px);min-height:560px;touch-action:pan-y;cursor:grab}
+.anat-stage:active{cursor:grabbing}
+.anat-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.anat-hotspots{position:absolute;inset:0;pointer-events:none}
+.anat-stage .loading{position:absolute;inset:auto 0 46%;text-align:center;color:#a9c6e4;font-size:.95rem;transition:opacity .5s}
+.anat-ready .loading{opacity:0}
+.anat-nogl .loading{display:none}
+.anat-stage .hint{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:.86rem;color:#8fb1d4}
+.anat-reset{position:absolute;top:8px;right:8px;background:rgba(191,227,255,.1);border:1px solid rgba(191,227,255,.25);color:#fff;border-radius:999px;padding:8px 14px;font:600 .88rem var(--font-body);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+.anat-reset.show{opacity:1;pointer-events:auto}
+.anat-spot{position:absolute;left:0;top:0;width:0;height:0;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer;transition:opacity .4s;opacity:0}
+.anat-spot .dot{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(90,168,236,.45),0 0 14px 2px rgba(127,208,255,.85)}
+.anat-spot .dot::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1.5px solid rgba(191,227,255,.7);animation:ping 2.4s var(--ease) infinite}
+@keyframes ping{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.8);opacity:0}}
+.anat-spot .tip{position:absolute;left:14px;top:-14px;white-space:nowrap;background:rgba(5,29,61,.92);border:1px solid rgba(191,227,255,.35);color:#fff;font:600 .82rem/1 var(--font-body);padding:7px 10px;border-radius:999px;opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .35s var(--ease);pointer-events:none}
+.anat-spot:hover .tip,.anat-spot:focus-visible .tip,.anat-spot.on .tip{opacity:1;transform:none}
+.anat-spot.on .dot{background:#7fd0ff}
+.anat-spot:focus-visible{outline:none}
+.anat-spot:focus-visible .dot{outline:3px solid #fff;outline-offset:3px}
+.anat-panel{background:rgba(255,255,255,.055);border:1px solid rgba(191,227,255,.18);border-radius:22px;padding:26px;display:grid;gap:16px;min-height:420px;align-content:start}
+.anat-panel .k{font-size:.92rem;color:#8fb1d4}
+.anat-panel h3{color:#fff;font-size:1.6rem;line-height:1.15}
+.anat-panel p{color:#c9dcf0}
+.anat-panel .grp{display:grid;gap:8px}
+.anat-panel .grp>span{font-size:.9rem;color:#8fb1d4;font-weight:600}
+.anat-panel .row{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid rgba(191,227,255,.3);background:rgba(191,227,255,.08);color:#fff;font:600 .93rem/1 var(--font-body);cursor:pointer;transition:background-color .25s,border-color .25s}
+.pill:hover{background:rgba(191,227,255,.18);border-color:rgba(191,227,255,.6)}
+.pill.solid{background:#fff;color:var(--navy);border-color:#fff}
+.pill.solid:hover{background:var(--sky)}
+.anat-panel .alert{display:flex;gap:10px;background:rgba(255,123,107,.12);border:1px solid rgba(255,123,107,.35);color:#ffd9d3;border-radius:14px;padding:10px 12px;font-size:.92rem}
+.anat-panel .note{font-size:.88rem;color:#8fb1d4;border-top:1px solid rgba(191,227,255,.15);padding-top:14px}
+.anat-panel .swap{animation:panelIn .5s var(--ease)}
+@keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (max-width:1100px){.anat-grid{grid-template-columns:200px minmax(0,1fr) 320px}}
+@media (max-width:960px){
+  .anat-grid{grid-template-columns:1fr;gap:16px}
+  .anat-list{display:flex;overflow-x:auto;gap:6px;padding-bottom:6px;scrollbar-width:none;order:1}
+  .anat-list::-webkit-scrollbar{display:none}
+  .anat-list li{flex:none}
+  .anat-list button{border:1px solid rgba(191,227,255,.25);border-radius:999px;white-space:nowrap}
+  .anat-list button::before{display:none}
+  .anat-stage{order:2;height:520px;min-height:0}
+  .anat-panel{order:3;min-height:0}
+  .anat-reset{top:auto;bottom:34px;right:auto;left:8px}
+  .anat-spot .tip{display:none}
+  .anat-spot.on .tip{display:block}
+}
+
+/* ruled panels */
+.ruled{display:grid;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 24px 50px -36px rgba(7,42,87,.45)}
+.ruled>*{box-shadow:1px 0 0 var(--line),0 1px 0 var(--line)}
+.sym{width:56px;height:56px;border:1.5px solid var(--line);border-radius:12px;display:grid;place-items:center;font:700 1.35rem/1 var(--font-display);color:var(--blue);letter-spacing:-.02em;flex:none}
+
+/* specialties: master-detail */
+.spec-wrap{display:grid;grid-template-columns:330px minmax(0,1fr);gap:18px;align-items:start}
+.spec-side{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 24px 50px -36px rgba(7,42,87,.45)}
+.spec-filter{padding:14px;border-bottom:1px solid var(--line)}
+.spec-filter input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:.98rem;min-height:44px}
+.spec-filter input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,127,193,.18)}
+.spec-list{list-style:none;margin:0;padding:8px;max-height:620px;overflow:auto}
+.spec-item{width:100%;display:flex;align-items:center;gap:12px;padding:9px 10px;border:0;border-radius:12px;background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer;transition:background-color .2s}
+.spec-item .sym{width:40px;height:40px;font-size:1rem;border-radius:10px}
+.spec-item span{font-weight:600}
+.spec-item:hover{background:var(--ice)}
+.spec-item[aria-selected="true"]{background:var(--navy);color:#fff}
+.spec-item[aria-selected="true"] .sym{color:#fff;border-color:rgba(255,255,255,.4)}
+.spec-none{padding:14px;color:var(--muted)}
+.spec-detail{background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px;display:grid;gap:22px;box-shadow:0 24px 50px -36px rgba(7,42,87,.45);min-height:540px;align-content:start}
+.spec-detail .top{display:flex;gap:18px;align-items:center}
+.spec-detail .top .sym{width:72px;height:72px;font-size:1.7rem;border-radius:18px;background:linear-gradient(150deg,#fff,var(--sky))}
+.spec-detail h3{font-size:clamp(1.5rem,2.4vw,2rem);font-weight:700}
+.spec-detail .intro{font-size:1.12rem;color:var(--muted);max-width:60ch}
+.spec-detail .cols{display:grid;grid-template-columns:1.3fr 1fr;gap:22px}
+@media (max-width:700px){.spec-detail .cols{grid-template-columns:1fr}}
+.spec-detail h4{margin:0 0 10px;font:500 1.02rem/1.2 var(--font-display);color:var(--navy)}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ticks li{display:grid;grid-template-columns:22px 1fr;gap:8px}
+.ticks li::before{content:"";width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--sky) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231662a0' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
+.tagrow{display:flex;flex-wrap:wrap;gap:8px}
+.tag{display:inline-flex;align-items:center;padding:7px 12px;border-radius:999px;background:var(--ice);border:1px solid var(--line);font-size:.92rem;font-weight:600;color:var(--navy)}
+.spec-detail .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:20px}
+.spec-detail .swap{animation:panelIn .45s var(--ease)}
+.spec-note{margin-top:14px;font-size:.9rem;color:var(--muted)}
+@media (max-width:960px){
+  .spec-wrap{grid-template-columns:1fr}
+  .spec-list{max-height:none}
+  .spec-detail{min-height:0;padding:22px;margin:6px 0 10px;box-shadow:none}
+}
+
+/* exams */
+.exams{grid-template-columns:repeat(2,1fr)}
+@media (max-width:760px){.exams{grid-template-columns:1fr}}
+.exam{padding:28px;display:grid;grid-template-columns:auto 1fr;gap:10px 20px;align-content:start;transition:background-color .3s}
+.exam.flash{background:#f2f8ff}
+.exam .icon{grid-row:1/4;width:62px;height:62px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,var(--blue-bright),var(--navy))}
+.exam .icon svg{width:32px;height:32px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.exam h3{font-size:1.32rem;align-self:center}
+.exam p{color:var(--muted)}
+.exam .note{font-size:.92rem;color:var(--ink);padding-left:12px;border-left:3px solid var(--sky)}
+.exam .btn{grid-column:2;justify-self:start;padding:11px 18px;font-size:.95rem;margin-top:4px}
+@media (max-width:480px){.exam{grid-template-columns:1fr}.exam .icon{grid-row:auto}.exam .btn{grid-column:1}}
+.others{grid-template-columns:repeat(3,1fr);margin-top:14px}
+@media (max-width:760px){.others{grid-template-columns:1fr}}
+.other{padding:22px;display:grid;gap:8px;align-content:start}
+.other p{color:var(--muted);font-size:.95rem}
+
+/* clinic */
+.clinic .wrap.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media (max-width:860px){.clinic .wrap.split{grid-template-columns:1fr;gap:32px}}
+.photos{position:relative;min-height:460px;transform-style:preserve-3d;will-change:transform}
+.photos figure{margin:0;position:absolute;border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(7,42,87,.6);border:6px solid #fff;background:#fff}
+.photos figure img{width:100%;height:100%;object-fit:cover}
+.photos .p1{left:0;top:0;width:78%;aspect-ratio:3/2;transform:translateZ(0) rotateY(8deg)}
+.photos .p2{right:0;bottom:0;width:62%;aspect-ratio:3/2;transform:translateZ(70px) rotateY(-10deg)}
+.photos figcaption{position:absolute;left:10px;bottom:10px;background:rgba(7,42,87,.85);color:#fff;font-size:.82rem;padding:5px 11px;border-radius:999px}
+@media (max-width:560px){.photos{min-height:320px}}
+.clinic-copy{display:grid;gap:18px}
+.facts{display:grid;gap:12px;margin:4px 0 0;padding:0;list-style:none}
+.facts li{display:grid;grid-template-columns:28px 1fr;gap:10px}
+.facts svg{width:24px;height:24px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.units{grid-template-columns:repeat(3,1fr);margin-top:56px}
+@media (max-width:860px){.units{grid-template-columns:1fr}}
+.unit{display:grid;grid-template-rows:auto 1fr;}
+.unit .ph{height:170px;background:var(--sky);overflow:hidden}
+.unit .ph img{width:100%;height:100%;object-fit:cover}
+.unit .ph.icon{display:grid;place-items:center;background:linear-gradient(150deg,var(--navy),var(--blue-bright))}
+.unit .ph.icon svg{width:64px;height:64px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.unit .bd{padding:20px 22px;display:grid;gap:8px;align-content:start}
+.unit .bd p{color:var(--muted);font-size:.95rem}
+
+/* booking */
+.book-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:24px;align-items:start}
+@media (max-width:960px){.book-grid{grid-template-columns:1fr}}
+form.book-form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;display:grid;gap:30px;box-shadow:0 24px 50px -36px rgba(7,42,87,.45)}
+@media (max-width:480px){form.book-form{padding:20px}}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:14px;min-width:0}
+legend{font:500 1.15rem/1.2 var(--font-display);color:var(--navy);display:flex;align-items:center;gap:12px;margin-bottom:14px;padding:0}
+legend .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--sky);color:var(--blue);font-weight:700;font-size:.92rem;transition:background-color .35s,color .35s}
+fieldset.done legend .n{background:var(--blue);color:#fff}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{position:relative;display:grid;gap:2px;padding:12px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;background:#fff;transition:border-color .3s,background-color .3s,box-shadow .3s}
+.seg label b{font-family:var(--font-display);font-weight:500;color:var(--navy)}
+.seg label small{color:var(--muted);font-size:.84rem;line-height:1.3}
+.seg input:checked+label{border-color:var(--blue);background:#f2f8ff;box-shadow:0 0 0 3px rgba(47,127,193,.16)}
+.seg input:focus-visible+label{outline:3px solid var(--blue-bright);outline-offset:2px}
+@media (max-width:560px){.seg{grid-template-columns:1fr}.seg.times{grid-template-columns:repeat(3,1fr)}}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.row{grid-template-columns:1fr}}
+.field{display:grid;gap:6px}
+.field label,.field .lbl{font-weight:600;font-size:.96rem}
+.hint{font-size:.86rem;color:var(--muted);font-weight:400}
+input[type=text],input[type=tel],input[type=date],select,textarea{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;transition:border-color .25s,box-shadow .25s}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(47,127,193,.18)}
+.field.err input,.field.err select{border-color:var(--warn)}
+.field .msg{display:none;color:var(--warn);font-size:.88rem;font-weight:600}
+.field.err .msg{display:block}
+.reveal{display:grid;grid-template-rows:1fr;transition:grid-template-rows .45s var(--ease),opacity .35s}
+.reveal>div{overflow:hidden;min-height:0}
+.reveal.shut{grid-template-rows:0fr;opacity:0}
+.inline-radio{display:flex;gap:18px;flex-wrap:wrap}
+.inline-radio label{display:inline-flex;gap:8px;align-items:center;font-weight:500;cursor:pointer}
+.inline-radio input{width:18px;height:18px;accent-color:var(--blue)}
+.ticket-col{position:sticky;top:92px;display:grid;gap:14px}
+.ticket{position:relative;background:linear-gradient(150deg,var(--navy) 0%,#0e4987 58%,var(--blue-bright) 120%);color:#fff;border-radius:22px;padding:26px;box-shadow:0 30px 60px -28px rgba(7,42,87,.85);overflow:hidden;transform-style:preserve-3d;will-change:transform}
+.ticket::before{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;border:2px solid rgba(255,255,255,.16);box-shadow:0 0 0 22px rgba(255,255,255,.04)}
+.ticket .tk-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.ticket .tk-head img{width:40px;height:40px}
+.ticket .ref{font:500 .88rem/1 var(--font-display);background:rgba(255,255,255,.14);padding:7px 11px;border-radius:999px;font-variant-numeric:tabular-nums}
+.ticket .kind{color:#bcd6f0;font-size:.95rem}
+.ticket h3{color:#fff;font-size:1.55rem;margin-top:2px}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin:20px 0 0;padding-top:18px;border-top:1px dashed rgba(255,255,255,.35)}
+.ticket dt{color:#bcd6f0;font-size:.9rem}
+.ticket dd{margin:0;font-weight:600;text-align:right;word-break:break-word}
+.ticket dd.empty{color:#9fbfe0;font-weight:400;font-style:italic}
+.send-box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:12px}
+.send-box .btn{width:100%}
+.send-box p{font-size:.92rem;color:var(--muted)}
+.send-box .alt{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:.92rem}
+.status{font-size:.92rem;font-weight:600;color:var(--ok);min-height:1.3em}
+.urgent{display:flex;gap:10px;align-items:flex-start;background:#fff4ef;border:1px solid #f2cdbd;color:#7a2e10;border-radius:14px;padding:12px 14px;font-size:.93rem}
+.urgent svg{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:2}
+
+/* patient information */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start}
+@media (max-width:860px){.faq-grid{grid-template-columns:1fr;gap:24px}}
+.steps{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:16px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:40px 1fr;gap:14px;counter-increment:s}
+.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font:700 1rem var(--font-display)}
+.steps b{display:block;font-family:var(--font-display);font-weight:500;color:var(--navy)}
+.steps span{color:var(--muted);font-size:.96rem}
+.faq{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 24px 50px -36px rgba(7,42,87,.45)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-child{border-bottom:0}
+.faq summary{list-style:none;cursor:pointer;padding:18px 22px;display:flex;justify-content:space-between;gap:16px;align-items:center;font:500 1.06rem/1.3 var(--font-display);color:var(--navy)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:12px;height:12px;flex:none;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(45deg) translateY(-3px);transition:transform .35s var(--ease)}
+.faq details[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
+.faq details>div{padding:0 22px 20px;color:var(--muted)}
+.faq details[open]>div{animation:panelIn .4s var(--ease)}
+
+/* contacts */
+.contacts{grid-template-columns:repeat(4,1fr)}
+@media (max-width:960px){.contacts{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.contacts{grid-template-columns:1fr}}
+.c-card{padding:22px;display:grid;gap:6px;align-content:start}
+.c-card .k{font-size:.92rem;color:var(--muted);font-weight:600}
+.c-card a,.c-card b{font:500 1.08rem/1.4 var(--font-display);color:var(--navy);text-decoration:none;word-break:break-word}
+.c-card a:hover{color:var(--blue)}
+.c-card small{color:var(--muted)}
+
+footer{background:var(--navy-deep);color:#bcd2e8;padding:60px 0 28px;margin-top:40px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:32px}
+@media (max-width:860px){footer .cols{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){footer .cols{grid-template-columns:1fr}}
+footer .brand{color:#fff}
+footer .brand small{color:#a9c4e2}
+footer h4{margin:0 0 12px;font:500 1rem var(--font-display);color:#fff}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{color:#dbe8f6;text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+footer p{font-size:.94rem}
+footer .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:40px;padding-top:20px;border-top:1px solid rgba(191,227,255,.15);font-size:.88rem;color:#8fb1d4}
+footer .emerg{display:inline-flex;gap:8px;align-items:center;margin-top:12px;background:rgba(255,123,107,.12);border:1px solid rgba(255,123,107,.3);color:#ffd9d3;border-radius:12px;padding:8px 12px;font-size:.92rem}
+
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#1f8a5b;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(10,60,40,.7);transition:transform .35s var(--ease)}
+.fab:hover{transform:scale(1.07)}
+.fab svg{width:30px;height:30px;fill:#fff}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="grp">
+      <span class="urg"><i></i>Urgências: <a href="tel:+258864527777">+258 86 452 7777</a></span>
+      <span class="hide-m">Aberto todos os dias e feriados, das 7h às 22h</span>
+    </div>
+    <div class="grp hide-m">
+      <span>Rua Parque dos Continuadores, Nº 23, Nampula</span>
+      <a href="https://www.instagram.com/consultoriomedicomedicross/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Medicross, início">
+      <img src="logo.png" alt="" width="44" height="44">
+      <span><b>Medicross</b><small>Consultório Médico Nampula</small></span>
+    </a>
+    <nav class="links" aria-label="Secções">
+      <a href="#especialidades">Especialidades</a>
+      <a href="#corpo">Corpo humano</a>
+      <a href="#exames">Exames</a>
+      <a href="#clinica">A clínica</a>
+      <a href="#informacao">Informação</a>
+      <a href="#contactos">Contactos</a>
+    </nav>
+    <a class="btn" href="#marcar">Marcar online</a>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1>Consultas, análises e diagnóstico num só lugar.</h1>
+      <p class="lead">Clínica geral, 15 especialidades, laboratório de análises clínicas, ecografia, ECG e espirometria em Nampula, com internamento e saúde ocupacional.</p>
+      <div class="quick">
+        <a class="qa primary" href="#marcar" data-book="consulta|Clínica Geral">
+          <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M12 14v4M10 16h4"/></svg></span>
+          <b>Marcar consulta</b><small>Clínica geral ou especialidade</small>
+        </a>
+        <a class="qa" href="#marcar" data-book="exame|Laboratório de análises clínicas">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span>
+          <b>Marcar exame</b><small>Análises, ecografia, ECG</small>
+        </a>
+        <a class="qa wa" href="https://wa.me/258864527777" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.6 7.7L3 21l1.3-4.3A9 9 0 1 1 21 12Z"/></svg></span>
+          <b>Falar connosco</b><small>WhatsApp da recepção</small>
+        </a>
+      </div>
+      <div class="facts-row">
+        <span class="chip"><span class="dot"></span>Aberto todos os dias e feriados, das 7h às 22h</span>
+        <span class="chip">Consultório e laboratório no mesmo edifício</span>
+      </div>
+    </div>
+    <div class="hero-stage" data-anchor data-scale="1" data-scale-m=".66">
+      <img class="fallback" src="logo.png" alt="Logótipo Medicross">
+      <div class="seal">
+        <svg viewBox="0 0 40 40" fill="none" stroke="#1662a0" stroke-width="2.4" stroke-linejoin="round"><path d="M20 3 6 8v10c0 9 6 15.5 14 19 8-3.5 14-10 14-19V8L20 3Z" fill="#e6f0fa"/><path d="m13.5 20 4.5 4.5 8.5-9"/></svg>
+        <b>Qualidade, Segurança e Humanização</b>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="finder-wrap">
+  <div class="wrap">
+    <div class="finder" role="search">
+      <span class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+      <label for="q">Procure uma especialidade, um exame ou uma parte do corpo</label>
+      <input id="q" type="text" autocomplete="off" placeholder="Ex.: dentes, gravidez, tensão, ecografia" role="combobox" aria-expanded="false" aria-controls="qres" aria-autocomplete="list">
+      <div class="hints">Mais procurados:
+        <button type="button" data-q="Pediatria">Pediatria</button>
+        <button type="button" data-q="Ginecologia">Ginecologia</button>
+        <button type="button" data-q="Análises">Análises</button>
+        <button type="button" data-q="Dentes">Dentes</button>
+      </div>
+      <ul class="results" id="qres" role="listbox" hidden></ul>
+    </div>
+  </div>
+</div>
+
+<section class="anatomy" id="corpo">
+  <div class="wrap">
+    <div class="head" style="grid-template-columns:1fr">
+      <div class="txt">
+        <h2>Onde sente o problema?</h2>
+        <p class="lead">Toque numa zona do corpo para ver que especialidade e que exames podem ajudar. Arraste o modelo para o rodar.</p>
+      </div>
+    </div>
+    <div class="anat-grid">
+      <ul class="anat-list" id="anatList" aria-label="Zonas do corpo"></ul>
+      <div class="anat-stage" id="anatStage">
+        <p class="loading">A preparar o modelo 3D…</p>
+        <button type="button" class="anat-reset" id="anatReset">Ver o corpo inteiro</button>
+        <p class="hint">Arraste para rodar · toque nos pontos</p>
+      </div>
+      <div class="anat-panel" id="anatPanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="especialidades">
+  <div class="wrap">
+    <div class="head">
+      <div class="txt">
+        <h2>Especialidades</h2>
+        <p class="lead">Clínica geral e 15 especialidades. Escolha uma para ver os motivos de consulta mais comuns e marcar.</p>
+      </div>
+      <div class="anchor-slot" data-anchor data-scale=".55" data-scale-m=".38"></div>
+    </div>
+    <div class="spec-wrap">
+      <div class="spec-side">
+        <div class="spec-filter"><label class="hint" for="specFilter" style="display:block;margin-bottom:6px">Filtrar a lista</label><input id="specFilter" type="text" placeholder="Escreva, por exemplo, pele"></div>
+        <ul class="spec-list" id="specList" role="listbox" aria-label="Especialidades" data-lenis-prevent></ul>
+      </div>
+      <article class="spec-detail" id="specDetail" aria-live="polite"></article>
+    </div>
+    <p class="spec-note">Os motivos indicados são exemplos frequentes. A recepção confirma o médico e a hora disponíveis quando responder ao seu pedido.</p>
+  </div>
+</section>
+
+<section id="exames">
+  <div class="wrap">
+    <div class="head">
+      <div class="txt">
+        <h2>Exames e análises no mesmo edifício</h2>
+        <p class="lead">O consultório e o Laboratório de Análises Clínicas funcionam lado a lado. Faça a consulta e os exames sem mudar de morada.</p>
+      </div>
+      <div class="anchor-slot" data-anchor data-scale=".5" data-scale-m=".36"></div>
+    </div>
+    <div class="ruled exams" id="exam-grid"></div>
+    <div class="ruled others">
+      <div class="other">
+        <h3>Cirurgia</h3>
+        <p>Consulta de avaliação cirúrgica e intervenções realizadas na clínica.</p>
+        <button class="textbtn" type="button" data-book="consulta|Cirurgia">Marcar consulta de cirurgia</button>
+      </div>
+      <div class="other">
+        <h3>Saúde ocupacional</h3>
+        <p>Medicina do trabalho para empresas e colaboradores em Nampula.</p>
+        <button class="textbtn" type="button" data-book="ocupacional|Saúde ocupacional (empresa)">Pedir marcação para empresa</button>
+      </div>
+      <div class="other">
+        <h3>Internamento</h3>
+        <p>Camas para observação e tratamento, com acompanhamento da equipa médica.</p>
+        <a class="textbtn" href="#contactos">Falar com a clínica</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="clinic" id="clinica">
+  <div class="wrap split">
+    <div class="photos" data-tilt="6">
+      <figure class="p1"><img src="fachada.jpg" alt="Fachada do Consultório Médico Medicross e do Laboratório de Análises Clínicas, na Rua Parque dos Continuadores" loading="lazy" decoding="async"><figcaption>Consultório e laboratório</figcaption></figure>
+      <figure class="p2"><img src="rececao.jpg" alt="Sala de espera com sofás e balcão da recepção" loading="lazy" decoding="async"><figcaption>Recepção e sala de espera</figcaption></figure>
+    </div>
+    <div class="clinic-copy" data-anchor data-scale=".5" data-scale-m=".34" data-anchor-side="right">
+      <h2>Fácil de encontrar, confortável por dentro</h2>
+      <p class="lead">Na Rua Parque dos Continuadores, o Consultório Médico Medicross e o Laboratório de Análises Clínicas partilham o mesmo edifício. A recepção recebe-o numa sala de espera calma, com água e lugares sentados.</p>
+      <ul class="facts">
+        <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Segunda a domingo e feriados</b>, das 7h às 22h</span></li>
+        <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Rua Parque dos Continuadores, Nº 23, r/c, Nampula</span></li>
+      </ul>
+      <div class="hero-actions">
+        <a class="btn" href="#marcar">Marcar visita</a>
+        <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Parque+dos+Continuadores+23+Nampula+Mo%C3%A7ambique" target="_blank" rel="noopener">Abrir no mapa</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="ruled units">
+      <article class="unit"><div class="ph"><img src="rececao.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="bd"><h3>Consultório Médico</h3><p>Clínica geral e 15 especialidades, com recepção aberta todos os dias.</p><a class="textbtn" href="#especialidades">Ver especialidades</a></div></article>
+      <article class="unit"><div class="ph"><img src="fachada.jpg" alt="" loading="lazy" decoding="async" style="object-position:70% 60%"></div>
+        <div class="bd"><h3>Laboratório de Análises Clínicas</h3><p>Análises feitas ao lado do consultório, mais ecografia, ECG e espirometria.</p><a class="textbtn" href="#exames">Ver exames</a></div></article>
+      <article class="unit"><div class="ph icon"><svg viewBox="0 0 24 24"><path d="M3 18V8M3 14h18v4M21 18v-4a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="11.5" r="1.8"/></svg></div>
+        <div class="bd"><h3>Internamento e saúde ocupacional</h3><p>Camas para observação e tratamento, e medicina do trabalho para empresas.</p><button class="textbtn" type="button" data-book="ocupacional|Saúde ocupacional (empresa)">Pedir marcação para empresa</button></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="marcar">
+  <div class="wrap">
+    <div class="head">
+      <div class="txt">
+        <h2>Marque a sua consulta ou exame</h2>
+        <p class="lead">Preencha os três passos. O pedido segue pelo WhatsApp da clínica, já escrito, e a recepção responde a confirmar a hora.</p>
+      </div>
+      <div class="anchor-slot" data-anchor data-scale=".55" data-scale-m=".36"></div>
+    </div>
+
+    <div class="book-grid">
+      <form class="book-form" id="bookForm" novalidate>
+        <fieldset id="fs1" class="done">
+          <legend><span class="n">1</span>O que deseja marcar?</legend>
+          <div class="seg" role="radiogroup" aria-label="Tipo de marcação">
+            <input type="radio" name="tipo" id="t-consulta" value="consulta" checked>
+            <label for="t-consulta"><b>Consulta</b><small>Clínica geral ou especialidade</small></label>
+            <input type="radio" name="tipo" id="t-exame" value="exame">
+            <label for="t-exame"><b>Exame ou análise</b><small>Laboratório, ecografia, ECG, espirometria</small></label>
+            <input type="radio" name="tipo" id="t-ocupacional" value="ocupacional">
+            <label for="t-ocupacional"><b>Empresa</b><small>Saúde ocupacional</small></label>
+          </div>
+          <div class="field" id="f-servico">
+            <label for="servico">Serviço</label>
+            <select id="servico" name="servico"></select>
+          </div>
+          <div class="reveal shut" id="r-analises"><div>
+            <div class="field">
+              <label for="analises">Que análises precisa? <span class="hint">(opcional)</span></label>
+              <input type="text" id="analises" name="analises" placeholder="Ex.: as do pedido médico, ou &quot;quero orientação&quot;">
+            </div>
+          </div></div>
+          <div class="reveal shut" id="r-empresa"><div>
+            <div class="field">
+              <label for="empresa">Nome da empresa e número de colaboradores</label>
+              <input type="text" id="empresa" name="empresa" placeholder="Ex.: Empresa X, 12 colaboradores">
+            </div>
+          </div></div>
+        </fieldset>
+
+        <fieldset id="fs2">
+          <legend><span class="n">2</span>Quando prefere vir?</legend>
+          <div class="field" id="f-data">
+            <label for="data">Data preferida</label>
+            <input type="date" id="data" name="data">
+            <span class="msg">Escolha uma data entre hoje e os próximos 90 dias.</span>
+          </div>
+          <div class="field">
+            <span class="lbl" id="periodo-lbl">Período</span>
+            <div class="seg times" role="radiogroup" aria-labelledby="periodo-lbl">
+              <input type="radio" name="periodo" id="p-manha" value="Manhã (7h–12h)" checked>
+              <label for="p-manha"><b>Manhã</b><small>7h–12h</small></label>
+              <input type="radio" name="periodo" id="p-tarde" value="Tarde (12h–17h)">
+              <label for="p-tarde"><b>Tarde</b><small>12h–17h</small></label>
+              <input type="radio" name="periodo" id="p-noite" value="Fim do dia (17h–22h)">
+              <label for="p-noite"><b>Fim do dia</b><small>17h–22h</small></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset id="fs3">
+          <legend><span class="n">3</span>Os seus dados</legend>
+          <div class="row">
+            <div class="field" id="f-nome">
+              <label for="nome">Nome do paciente</label>
+              <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Nome e apelido">
+              <span class="msg">Escreva o nome do paciente.</span>
+            </div>
+            <div class="field" id="f-tel">
+              <label for="tel">Telefone ou WhatsApp</label>
+              <input type="tel" id="tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="+258 8x xxx xxxx">
+              <span class="msg">Escreva um número com pelo menos 9 dígitos.</span>
+            </div>
+          </div>
+          <div class="field">
+            <span class="lbl" id="primeira-lbl">É a primeira vez na Medicross?</span>
+            <div class="inline-radio" role="radiogroup" aria-labelledby="primeira-lbl">
+              <label><input type="radio" name="primeira" value="Sim" checked> Sim</label>
+              <label><input type="radio" name="primeira" value="Não"> Não, já sou paciente</label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="obs">Observações <span class="hint">(opcional)</span></label>
+            <textarea id="obs" name="obs" placeholder="Ex.: consulta para criança de 4 anos; tenho pedido de exame."></textarea>
+            <span class="hint">Não é preciso descrever sintomas aqui. O médico fala consigo na consulta.</span>
+          </div>
+        </fieldset>
+      </form>
+
+      <aside class="ticket-col" aria-label="Resumo do pedido">
+        <div class="ticket" id="ticket" data-tilt="7">
+          <div class="tk-head">
+            <img src="logo.png" alt="">
+            <span class="ref" id="tk-ref">MC-0000</span>
+          </div>
+          <div class="kind" id="tk-kind">Consulta</div>
+          <h3 id="tk-servico">Clínica Geral</h3>
+          <dl>
+            <dt>Data</dt><dd id="tk-data" class="empty">por escolher</dd>
+            <dt>Período</dt><dd id="tk-periodo">Manhã (7h–12h)</dd>
+            <dt>Paciente</dt><dd id="tk-nome" class="empty">por preencher</dd>
+            <dt>Contacto</dt><dd id="tk-tel" class="empty">por preencher</dd>
+          </dl>
+        </div>
+        <div class="send-box">
+          <a class="btn wa" id="sendWa" href="https://wa.me/258864527777" target="_blank" rel="noopener" aria-disabled="true">
+            <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 3A13 13 0 0 0 4.7 22.4L3 29l6.8-1.8A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-4 1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.7 14.7 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4Z"/></svg>
+            Enviar pedido pelo WhatsApp
+          </a>
+          <p>O WhatsApp abre com o pedido já escrito para <b>+258 86 452 7777</b>. Só é enviado quando tocar em Enviar. A marcação fica confirmada quando a recepção responder.</p>
+          <div class="alt">
+            <button class="textbtn" type="button" id="copyBtn">Copiar texto do pedido</button>
+            <span>ou envie para <b>Medicrossmz@gmail.com</b></span>
+          </div>
+          <div class="status" id="status" role="status" aria-live="polite"></div>
+        </div>
+        <div class="urgent">
+          <svg viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg>
+          <span>Em caso de urgência, não espere pela marcação: ligue já <b>+258 86 452 7777</b> ou <b>+258 86 471 8804</b>.</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="informacao">
+  <div class="wrap faq-grid">
+    <div>
+      <h2>Informação ao paciente</h2>
+      <p class="lead" style="margin-top:14px">Como funciona a marcação e o que trazer no dia.</p>
+      <ol class="steps">
+        <li><div><b>Escolha o serviço e o dia</b><span>No site, em menos de um minuto, ou por telefone.</span></div></li>
+        <li><div><b>Envie o pedido pelo WhatsApp</b><span>A mensagem já vai escrita, com uma referência.</span></div></li>
+        <li><div><b>A recepção confirma a hora</b><span>Responde pelo mesmo WhatsApp ou liga-lhe.</span></div></li>
+        <li><div><b>Venha à clínica</b><span>Rua Parque dos Continuadores, Nº 23, r/c.</span></div></li>
+      </ol>
+    </div>
+    <div class="faq">
+      <details open><summary>A marcação fica logo confirmada?</summary><div>Não. O site prepara o pedido e envia-o para o WhatsApp da clínica. A marcação fica confirmada quando a recepção responder com a hora.</div></details>
+      <details><summary>Posso marcar para outra pessoa ou para uma criança?</summary><div>Sim. Escreva o nome do paciente e, nas observações, indique a idade ou outra informação útil. Para crianças, escolha Pediatria.</div></details>
+      <details><summary>O que devo levar à consulta?</summary><div>Um documento de identificação, exames e receitas anteriores, e a lista dos medicamentos que toma. Se tiver um pedido médico para exames, traga-o também.</div></details>
+      <details><summary>As análises precisam de jejum?</summary><div>Algumas sim. Quando marcar, pergunte à recepção qual é a preparação para as análises que vai fazer.</div></details>
+      <details><summary>A clínica atende empresas?</summary><div>Sim, em saúde ocupacional. No formulário, escolha Empresa e indique o nome da empresa e o número de colaboradores.</div></details>
+      <details><summary>E se for uma urgência?</summary><div>Não use o formulário. Ligue já para <b>+258 86 452 7777</b> ou <b>+258 86 471 8804</b>.</div></details>
+    </div>
+  </div>
+</section>
+
+<section id="contactos">
+  <div class="wrap">
+    <div class="head">
+      <div class="txt"><h2>Fale connosco</h2></div>
+      <div class="anchor-slot" data-anchor data-scale=".5" data-scale-m=".34"></div>
+    </div>
+    <div class="ruled contacts">
+      <div class="c-card"><span class="k">Telefone e WhatsApp</span><a href="tel:+258864527777">+258 86 452 7777</a><a href="tel:+258864718804">+258 86 471 8804</a></div>
+      <div class="c-card"><span class="k">Email</span><a href="mailto:Medicrossmz@gmail.com">Medicrossmz@gmail.com</a></div>
+      <div class="c-card"><span class="k">Morada</span><b>Rua Parque dos Continuadores, Nº 23, r/c</b><small>Nampula, Moçambique</small></div>
+      <div class="c-card"><span class="k">Redes sociais</span><a href="https://www.instagram.com/consultoriomedicomedicross/" target="_blank" rel="noopener">@consultoriomedicomedicross</a><small>Facebook: Consultório Médico Medicross</small></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="#inicio"><img src="logo.png" alt="" width="44" height="44"><span><b>Medicross</b><small>Consultório Médico Nampula</small></span></a>
+        <p style="margin-top:14px">Consultas, análises e diagnóstico. Qualidade, Segurança e Humanização.</p>
+        <span class="emerg">Urgências: +258 86 452 7777</span>
+      </div>
+      <div><h4>Serviços</h4><ul>
+        <li><a href="#especialidades">Especialidades</a></li><li><a href="#corpo">Corpo humano em 3D</a></li><li><a href="#exames">Exames e análises</a></li><li><a href="#clinica">Internamento</a></li></ul></div>
+      <div><h4>Paciente</h4><ul>
+        <li><a href="#marcar">Marcar online</a></li><li><a href="#informacao">Como funciona</a></li><li><a href="#informacao">O que levar</a></li><li><a href="#contactos">Contactos</a></li></ul></div>
+      <div><h4>Visite-nos</h4>
+        <p>Rua Parque dos Continuadores, Nº 23, r/c<br>Nampula, Moçambique</p>
+        <p style="margin-top:8px">Todos os dias e feriados, 7h–22h</p>
+        <p style="margin-top:8px"><a href="mailto:Medicrossmz@gmail.com">Medicrossmz@gmail.com</a></p></div>
+    </div>
+    <div class="base"><span>© 2026 Consultório Médico Medicross</span><span>A informação do site não substitui uma consulta médica.</span></div>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/258864527777" target="_blank" rel="noopener" aria-label="Falar com a Medicross no WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3A13 13 0 0 0 4.7 22.4L3 29l6.8-1.8A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-4 1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.7 14.7 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4Z"/></svg>
+</a>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/MarchingCubes.js"></script>
+<script src="anatomy.js"></script>
+<script>
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE=matchMedia('(pointer:fine)').matches;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+
+/* ---------- content ---------- */
+const SPECS=[
+ {sym:"CG",name:"Clínica Geral",region:null,intro:"A porta de entrada na clínica: uma primeira avaliação para adultos e crianças e, quando é preciso, o encaminhamento para a especialidade certa.",
+  why:["Febre, gripe e infeções","Check-up e análises de rotina","Controlo da tensão e da diabetes","Dúvidas sobre que especialidade escolher"],exams:["Análises clínicas","ECG"]},
+ {sym:"MI",name:"Medicina Interna",region:"coracao",intro:"Diagnóstico e acompanhamento de doenças do adulto, sobretudo as que duram muito tempo ou afetam vários órgãos.",
+  why:["Tensão arterial alta","Diabetes e colesterol","Cansaço sem causa aparente","Vários sintomas ao mesmo tempo"],exams:["Análises clínicas","ECG","Ecografia"]},
+ {sym:"Pd",name:"Pediatria",region:null,intro:"Cuidados de saúde do nascimento à adolescência, com atenção ao crescimento e ao desenvolvimento.",
+  why:["Consultas de crescimento e desenvolvimento","Febre, tosse e diarreia","Alergias e asma na infância","Dúvidas sobre alimentação"],exams:["Análises clínicas"]},
+ {sym:"GO",name:"Ginecologia e Obstetrícia",region:"mulher",intro:"Saúde da mulher em todas as fases da vida e acompanhamento da gravidez.",
+  why:["Consulta de rotina","Acompanhamento da gravidez","Alterações da menstruação","Planeamento familiar"],exams:["Ecografia","Análises clínicas"]},
+ {sym:"Or",name:"Ortopedia",region:"ossos",intro:"Ossos, articulações, músculos e tendões: dores, lesões e recuperação.",
+  why:["Dores nas costas e no pescoço","Lesões no desporto e entorses","Dores nos joelhos, ancas e ombros","Acompanhamento de fraturas"],exams:[]},
+ {sym:"ORL",name:"Otorrinolaringologia",region:"orl",intro:"Ouvidos, nariz e garganta, em adultos e crianças.",
+  why:["Dor e infeções de ouvidos","Sinusite e rinite","Amigdalites frequentes","Perda de audição ou zumbidos"],exams:[]},
+ {sym:"Es",name:"Estomatologia",region:"boca",intro:"Doenças da boca, dos dentes e dos maxilares.",
+  why:["Feridas e lesões na boca","Dor na articulação da mandíbula","Problemas nos maxilares","Avaliação da saúde oral"],exams:[]},
+ {sym:"MD",name:"Medicina Dentária",region:"boca",intro:"Tratamentos dentários e cuidados de saúde oral para toda a família.",
+  why:["Dor de dentes e cáries","Limpeza dentária","Gengivas que sangram","Restaurações e tratamentos"],exams:[]},
+ {sym:"En",name:"Endocrinologia",region:"tiroide",intro:"Glândulas e hormonas: diabetes, tiroide e alterações do metabolismo.",
+  why:["Diabetes","Doenças da tiroide","Alterações de peso","Alterações hormonais"],exams:["Análises clínicas"]},
+ {sym:"Of",name:"Oftalmologia",region:"olhos",intro:"Visão e saúde dos olhos.",
+  why:["Visão turva ou cansada","Olhos vermelhos ou irritados","Controlo da visão na diabetes","Necessidade de óculos"],exams:[]},
+ {sym:"Ga",name:"Gastroenterologia",region:"digestivo",intro:"Estômago, intestinos, fígado e restante aparelho digestivo.",
+  why:["Azia e refluxo","Dores de barriga frequentes","Prisão de ventre ou diarreia persistentes","Doenças do fígado"],exams:["Ecografia","Análises clínicas"]},
+ {sym:"De",name:"Dermatologia",region:"pele",intro:"Pele, cabelo e unhas.",
+  why:["Acne","Manchas e sinais na pele","Alergias e comichão","Queda de cabelo e problemas nas unhas"],exams:[]},
+ {sym:"Re",name:"Reumatologia",region:"ossos",intro:"Doenças das articulações, dos músculos e do sistema imunitário.",
+  why:["Dores e inchaço nas articulações","Artrite e artrose","Gota","Rigidez de manhã"],exams:["Análises clínicas"]},
+ {sym:"Ur",name:"Urologia",region:"rins",intro:"Rins, vias urinárias e saúde masculina.",
+  why:["Infeções urinárias","Pedras nos rins","Problemas da próstata","Dificuldade em urinar"],exams:["Ecografia","Análises clínicas"]},
+ {sym:"Ps",name:"Psicologia",region:"cabeca",intro:"Apoio psicológico para adultos, jovens e crianças.",
+  why:["Ansiedade e stress","Tristeza que não passa","Dificuldades em dormir","Apoio numa fase difícil"],exams:[]},
+ {sym:"Ci",name:"Cirurgia",region:null,intro:"Avaliação cirúrgica, intervenções realizadas na clínica e acompanhamento depois da cirurgia.",
+  why:["Avaliar se a cirurgia é necessária","Hérnias, quistos e nódulos","Acompanhamento depois da cirurgia"],exams:["Análises clínicas","ECG"]}
+];
+const EXAMS=[
+  {name:"análises",full:"Laboratório de análises clínicas",short:"Análises clínicas",icon:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/>',
+   text:"Análises ao sangue, à urina e a outras amostras, feitas no laboratório da clínica, ao lado do consultório.",note:"Algumas análises pedem jejum. Confirme a preparação quando marcar."},
+  {name:"ecografia",full:"Ecografia",short:"Ecografia",icon:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M8 12a4 4 0 0 1 8 0"/>',
+   text:"Exame de imagem por ultrassom, sem radiação. Usado, por exemplo, na gravidez e para ver órgãos do abdómen.",note:"Traga o pedido médico, se tiver."},
+  {name:"ECG",full:"ECG (eletrocardiograma)",short:"ECG",icon:'<path d="M2 12h4l2-5 3 10 3-12 2 7h6"/>',
+   text:"O eletrocardiograma regista a atividade elétrica do coração em poucos minutos, sem dor.",note:"Rápido, feito na clínica."},
+  {name:"espirometria",full:"Espirometria",short:"Espirometria",icon:'<path d="M12 4v7"/><path d="M12 11c-2 0-3-2-5-2-2.5 0-3 3-3 6s1 5 3 5 3-2 3-4"/><path d="M12 11c2 0 3-2 5-2 2.5 0 3 3 3 6s-1 5-3 5-3-2-3-4"/>',
+   text:"Mede a quantidade e a velocidade do ar que os pulmões movimentam. Útil na asma e em exames de saúde ocupacional.",note:"Sopra-se num aparelho, com orientação do técnico."}
+];
+const EXAM_BY_SHORT=Object.fromEntries(EXAMS.map(e=>[e.short,e]));
+const REGIONS=[
+ {id:"cabeca",short:"Cabeça e mente",title:"Cabeça e mente",pos:[0,1.705,0.05],zoom:1.0,words:"mente ansiedade stress sono tristeza cabeca",
+  desc:"Stress, ansiedade, tristeza que não passa, dificuldade em dormir ou em lidar com uma fase difícil. Dores de cabeça frequentes: comece pela Clínica Geral ou Medicina Interna.",specs:["Psicologia","Clínica Geral"],exams:[]},
+ {id:"olhos",short:"Olhos",title:"Olhos e visão",pos:[0.032,1.632,0.088],zoom:0.95,words:"visao vista oculos",
+  desc:"Visão turva, olhos vermelhos ou irritados, dificuldade em ler ou em ver ao longe.",specs:["Oftalmologia"],exams:[]},
+ {id:"orl",short:"Ouvidos, nariz, garganta",title:"Ouvidos, nariz e garganta",pos:[0.086,1.62,0.01],zoom:0.95,words:"ouvido nariz garganta sinusite amigdalas",
+  desc:"Dor de ouvidos, sinusite, garganta inflamada com frequência, nariz entupido ou ressonar.",specs:["Otorrinolaringologia"],exams:[]},
+ {id:"boca",short:"Boca e dentes",title:"Boca e dentes",pos:[0,1.573,0.07],zoom:0.95,words:"dentes dente gengivas boca dentista",
+  desc:"Dor de dentes, gengivas que sangram, limpeza dentária, feridas na boca ou dor no maxilar.",specs:["Medicina Dentária","Estomatologia"],exams:[]},
+ {id:"tiroide",short:"Tiroide e hormonas",title:"Tiroide e hormonas",pos:[0,1.475,0.05],zoom:1.0,words:"tiroide hormonas diabetes peso",
+  desc:"Cansaço sem explicação, alterações de peso, diabetes ou problemas de tiroide.",specs:["Endocrinologia","Medicina Interna"],exams:["Análises clínicas"]},
+ {id:"coracao",short:"Coração e tensão",title:"Coração e tensão arterial",pos:[0.03,1.25,0.09],zoom:1.6,words:"coracao tensao hipertensao palpitacoes colesterol",urgent:true,
+  desc:"Tensão alta, palpitações, cansaço ao fazer esforço e controlo de doenças crónicas.",specs:["Medicina Interna","Clínica Geral"],exams:["ECG","Análises clínicas"]},
+ {id:"pulmoes",short:"Pulmões",title:"Pulmões e respiração",pos:[-0.085,1.31,0.08],zoom:1.6,words:"pulmoes respiracao tosse asma falta de ar",urgent:true,
+  desc:"Tosse que não passa, falta de ar ao esforço, asma ou pieira.",specs:["Medicina Interna","Clínica Geral"],exams:["Espirometria"]},
+ {id:"digestivo",short:"Estômago e intestinos",title:"Estômago, intestinos e fígado",pos:[0.03,1.1,0.095],zoom:1.35,words:"estomago barriga intestinos figado azia digestao",
+  desc:"Azia, dores de barriga, alterações intestinais, digestão difícil ou problemas de fígado.",specs:["Gastroenterologia"],exams:["Ecografia","Análises clínicas"]},
+ {id:"rins",short:"Rins e urina",title:"Rins e vias urinárias",pos:[-0.065,1.06,0.02],zoom:1.35,words:"rins urina bexiga prostata infecao urinaria",
+  desc:"Dor ou ardor ao urinar, infeções urinárias, pedras nos rins ou problemas de próstata.",specs:["Urologia"],exams:["Análises clínicas","Ecografia"]},
+ {id:"mulher",short:"Saúde da mulher",title:"Saúde da mulher e gravidez",pos:[0,0.93,0.075],zoom:1.35,words:"gravidez mulher menstruacao ginecologia",
+  desc:"Consulta de rotina, menstruação, planeamento familiar e acompanhamento da gravidez.",specs:["Ginecologia e Obstetrícia"],exams:["Ecografia","Análises clínicas"]},
+ {id:"ossos",short:"Ossos e articulações",title:"Ossos, músculos e articulações",pos:[0.098,0.5,0.065],zoom:1.4,words:"ossos articulacoes joelho costas dores artrite",
+  desc:"Dores nas costas, nos joelhos ou nos ombros, lesões, entorses e artrite.",specs:["Ortopedia","Reumatologia"],exams:[]},
+ {id:"pele",short:"Pele",title:"Pele, cabelo e unhas",pos:[-0.248,1.0,0.04],zoom:1.3,words:"pele manchas acne comichao cabelo unhas",
+  desc:"Manchas, acne, alergias de pele, comichão, queda de cabelo ou problemas nas unhas.",specs:["Dermatologia"],exams:[]}
+];
+const OPTIONS={consulta:["Clínica Geral",...SPECS.filter(s=>s.name!=="Clínica Geral").map(s=>s.name)],exame:EXAMS.map(e=>e.full),
+  ocupacional:["Saúde ocupacional (empresa)","Espirometria para colaboradores","Análises clínicas para colaboradores"]};
+const KIND={consulta:"Consulta",exame:"Exame ou análise",ocupacional:"Saúde ocupacional"};
+const WA="258864527777";
+
+/* ---------- smooth scroll ---------- */
+let lenis=null;
+if(window.Lenis&&!REDUCE){try{lenis=new Lenis({lerp:.085,smoothWheel:true,syncTouch:false})}catch(e){lenis=null}}
+function goTo(target,offset=-80){
+  const el=typeof target==='string'?document.querySelector(target):target;if(!el)return;
+  if(lenis)lenis.scrollTo(el,{offset,duration:1.35,easing:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2});
+  else el.scrollIntoView({behavior:REDUCE?'auto':'smooth'});
+}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href').length>1&&!a.dataset.book){e.preventDefault();goTo(a.getAttribute('href'))}});
+const navLinks=[...document.querySelectorAll('nav.links a')];
+const navObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){navLinks.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+en.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>navObs.observe(s));
+
+/* ---------- exams ---------- */
+$('exam-grid').innerHTML=EXAMS.map(e=>`
+  <article class="exam" id="ex-${e.name.toLowerCase()}">
+    <div class="icon"><svg viewBox="0 0 24 24">${e.icon}</svg></div>
+    <h3>${e.full}</h3><p>${e.text}</p><p class="note">${e.note}</p>
+    <button class="btn" type="button" data-book="exame|${e.full}">Marcar ${e.name}</button>
+  </article>`).join("");
+function showExam(short){const e=EXAM_BY_SHORT[short]||EXAMS.find(x=>x.full===short);if(!e)return;const el=$('ex-'+e.name.toLowerCase());goTo(el,-120);
+  el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}
+
+/* ---------- specialties: master-detail ---------- */
+const list=$('specList'),detail=$('specDetail');let curSpec=0;
+function renderList(filter=""){
+  const f=norm(filter.trim());
+  const items=SPECS.map((s,i)=>({s,i})).filter(({s})=>!f||norm(s.name+' '+s.why.join(' ')+' '+s.intro).includes(f));
+  list.innerHTML=items.length?items.map(({s,i})=>`<li><button class="spec-item" type="button" role="option" data-i="${i}" aria-selected="${i===curSpec}"><span class="sym">${s.sym}</span><span>${s.name}</span></button></li>`).join(""):'<li class="spec-none">Nenhuma especialidade com esse nome. Experimente outra palavra ou comece pela Clínica Geral.</li>';
+  placeDetail();
+}
+function renderDetail(){
+  const s=SPECS[curSpec];const reg=REGIONS.find(r=>r.id===s.region);
+  detail.innerHTML=`<div class="swap" style="display:grid;gap:22px">
+    <div class="top"><span class="sym">${s.sym}</span><div><h3>${s.name}</h3></div></div>
+    <p class="intro">${s.intro}</p>
+    <div class="cols">
+      <div><h4>Motivos comuns de consulta</h4><ul class="ticks">${s.why.map(w=>`<li>${w}</li>`).join("")}</ul></div>
+      <div>${s.exams.length?`<h4>Exames que podem ser pedidos</h4><div class="tagrow">${s.exams.map(x=>`<button type="button" class="tag" data-exam="${esc(x)}">${x}</button>`).join("")}</div>`:''}</div>
+    </div>
+    <div class="actions"><button class="btn" type="button" data-book="consulta|${esc(s.name)}">Marcar ${s.name}</button>
+      ${reg?`<button class="textbtn" type="button" data-region="${reg.id}">Ver no corpo humano</button>`:''}</div></div>`;
+}
+function placeDetail(){
+  const mobile=innerWidth<=960;const btn=list.querySelector(`[data-i="${curSpec}"]`);
+  if(mobile&&btn)btn.closest('li').after(detail);else if(detail.parentElement!==list.parentElement.parentElement)list.closest('.spec-wrap').appendChild(detail);
+}
+function selectSpec(i,scroll){curSpec=i;list.querySelectorAll('.spec-item').forEach(b=>b.setAttribute('aria-selected',String(+b.dataset.i===i)));renderDetail();placeDetail();
+  if(scroll)goTo(innerWidth<=960?detail:'#especialidades',-90)}
+list.addEventListener('click',e=>{const b=e.target.closest('.spec-item');if(b)selectSpec(+b.dataset.i,innerWidth<=960)});
+list.addEventListener('keydown',e=>{if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;e.preventDefault();const bs=[...list.querySelectorAll('.spec-item')];let k=bs.findIndex(b=>+b.dataset.i===curSpec);
+  k=Math.max(0,Math.min(bs.length-1,k+(e.key==='ArrowDown'?1:-1)));bs[k].focus();selectSpec(+bs[k].dataset.i,false)});
+$('specFilter').addEventListener('input',e=>renderList(e.target.value));
+addEventListener('resize',()=>placeDetail());
+renderList();renderDetail();placeDetail();
+
+/* ---------- anatomy ---------- */
+const anatList=$('anatList'),anatPanel=$('anatPanel');let anat=null,curRegion=null;
+anatList.innerHTML=REGIONS.map(r=>`<li><button type="button" data-region="${r.id}" aria-pressed="false">${r.short}</button></li>`).join("");
+function panelDefault(){
+  anatPanel.innerHTML=`<div class="swap" style="display:grid;gap:16px"><span class="k">Explorar</span><h3>Escolha uma zona do corpo</h3>
+    <p>Toque num ponto do modelo ou numa zona da lista. Mostramos as especialidades e os exames da Medicross que ajudam nessa área.</p>
+    <div class="grp"><span>Não sabe por onde começar?</span><div class="row"><button class="pill solid" type="button" data-book="consulta|Clínica Geral">Marcar Clínica Geral</button><button class="pill" type="button" data-book="consulta|Pediatria">Pediatria, para crianças</button></div></div>
+    <p class="note">Esta ajuda não substitui uma consulta médica.</p></div>`;
+}
+function panelFor(r){
+  anatPanel.innerHTML=`<div class="swap" style="display:grid;gap:16px"><span class="k">Zona do corpo</span><h3>${r.title}</h3><p>${r.desc}</p>
+    ${r.urgent?`<div class="alert"><span>Dor forte no peito ou falta de ar súbita: não espere. Ligue já <b>+258 86 452 7777</b>.</span></div>`:''}
+    <div class="grp"><span>Especialidades</span><div class="row">${r.specs.map((s,i)=>`<button class="pill ${i===0?'solid':''}" type="button" data-book="consulta|${esc(s)}">Marcar ${s}</button>`).join("")}</div></div>
+    ${r.exams.length?`<div class="grp"><span>Exames úteis</span><div class="row">${r.exams.map(x=>`<button class="pill" type="button" data-book="exame|${esc((EXAM_BY_SHORT[x]||{}).full||x)}">${x}</button>`).join("")}</div></div>`:''}
+    <p class="note">Para bebés e crianças, escolha Pediatria. Esta ajuda não substitui uma consulta médica.</p></div>`;
+}
+function setRegion(id,fromModel){
+  curRegion=id;anatList.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.region===id)));
+  const r=REGIONS.find(x=>x.id===id);if(r)panelFor(r);else panelDefault();
+  $('anatReset').classList.toggle('show',!!id);
+  if(anat&&!fromModel){id?anat.select(id):anat.reset()}
+}
+panelDefault();
+anatList.addEventListener('click',e=>{const b=e.target.closest('[data-region]');if(b)setRegion(b.dataset.region)});
+$('anatReset').addEventListener('click',()=>setRegion(null));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-region]');if(b&&!anatList.contains(b)){goTo('#corpo',-60);setTimeout(()=>setRegion(b.dataset.region),500)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-exam]');if(b)showExam(b.dataset.exam)});
+(function lazyAnatomy(){
+  const stage=$('anatStage');
+  if(!window.THREE||!THREE.edgeTable||!window.MedicrossAnatomy){stage.classList.add('anat-nogl');stage.querySelector('.loading').textContent='O modelo 3D não está disponível neste navegador. Use a lista de zonas.';stage.style.minHeight='120px';stage.style.height='auto';return}
+  const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();
+    try{anat=MedicrossAnatomy.mount(stage,{regions:REGIONS,onSelect:(id)=>{if(id!==curRegion)setRegion(id,true)}});if(curRegion&&anat)anat.select(curRegion)}catch(err){console.error(err);stage.classList.add('anat-nogl')}
+  },{rootMargin:'700px 0px'});io.observe(stage);
+})();
+
+/* ---------- finder ---------- */
+const q=$('q'),qres=$('qres');let qItems=[],qIdx=-1;
+const INDEX=[
+  ...SPECS.map((s,i)=>({label:s.name,kind:"Especialidade",text:norm(s.name+' '+s.why.join(' ')+' '+s.intro),go:()=>{selectSpec(i,true)}})),
+  ...EXAMS.map(e=>({label:e.full,kind:"Exame",text:norm(e.full+' '+e.text),go:()=>showExam(e.short)})),
+  ...REGIONS.map(r=>({label:r.title,kind:"Corpo humano",text:norm(r.title+' '+r.desc+' '+r.words),go:()=>{goTo('#corpo',-60);setTimeout(()=>setRegion(r.id),500)}})),
+  {label:"Saúde ocupacional (empresas)",kind:"Serviço",text:"saude ocupacional empresa trabalho colaboradores",go:()=>goTo('#exames')},
+  {label:"Internamento",kind:"Serviço",text:"internamento camas observacao",go:()=>goTo('#clinica')}
+];
+function runQuery(v){
+  const f=norm(v.trim());if(!f){qres.hidden=true;q.setAttribute('aria-expanded','false');return}
+  const words=f.split(/\s+/);
+  qItems=INDEX.map(it=>({it,score:words.reduce((a,w)=>a+(norm(it.label).includes(w)?3:it.text.includes(w)?1:0),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,8).map(x=>x.it);
+  qIdx=qItems.length?0:-1;
+  qres.innerHTML=qItems.length?qItems.map((it,i)=>`<li role="option" id="qo${i}" aria-selected="${i===qIdx}" data-i="${i}"><b>${it.label}</b><small>${it.kind}</small></li>`).join(""):'<li class="empty">Sem resultados. Experimente outra palavra, ou marque Clínica Geral.</li>';
+  qres.hidden=false;q.setAttribute('aria-expanded','true');q.setAttribute('aria-activedescendant',qIdx>=0?'qo0':'');
+}
+function pick(i){const it=qItems[i];if(!it)return;qres.hidden=true;q.setAttribute('aria-expanded','false');q.blur();it.go()}
+q.addEventListener('input',()=>runQuery(q.value));
+q.addEventListener('keydown',e=>{if(qres.hidden)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();qIdx=Math.max(0,Math.min(qItems.length-1,qIdx+(e.key==='ArrowDown'?1:-1)));qres.querySelectorAll('li[role=option]').forEach((li,i)=>li.setAttribute('aria-selected',String(i===qIdx)));q.setAttribute('aria-activedescendant','qo'+qIdx)}
+  else if(e.key==='Enter'){e.preventDefault();pick(qIdx)}else if(e.key==='Escape'){qres.hidden=true}});
+qres.addEventListener('mousedown',e=>{const li=e.target.closest('li[data-i]');if(li){e.preventDefault();pick(+li.dataset.i)}});
+q.addEventListener('blur',()=>setTimeout(()=>{qres.hidden=true;q.setAttribute('aria-expanded','false')},120));
+document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{q.value=b.dataset.q;runQuery(q.value);q.focus()}));
+
+/* ---------- tilt ---------- */
+const tilts=FINE&&!REDUCE?[...document.querySelectorAll('[data-tilt]')].map(el=>{
+  const o={el,max:+el.dataset.tilt||6,tx:0,ty:0,x:0,y:0,live:false};
+  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();o.ty=((e.clientX-r.left)/r.width-.5)*o.max;o.tx=-((e.clientY-r.top)/r.height-.5)*o.max;o.live=true});
+  el.addEventListener('pointerleave',()=>{o.tx=0;o.ty=0});return o}):[];
+function stepTilts(dt){const k=1-Math.pow(.0008,dt);
+  for(const o of tilts){if(!o.live)continue;o.x+=(o.tx-o.x)*k;o.y+=(o.ty-o.y)*k;
+    if(Math.abs(o.x)<.01&&Math.abs(o.y)<.01&&o.tx===0&&o.ty===0){o.x=o.y=0;o.live=false;o.el.style.transform='';continue}
+    o.el.style.transform=`perspective(1100px) rotateX(${o.x.toFixed(3)}deg) rotateY(${o.y.toFixed(3)}deg)`}}
+
+/* ---------- booking ---------- */
+const form=$('bookForm');
+const servico=$('servico'),dataIn=$('data'),nome=$('nome'),tel=$('tel'),obs=$('obs'),analises=$('analises'),empresa=$('empresa');
+let ref='MC-'+Math.random().toString(36).slice(2,6).toUpperCase();
+const pad=n=>String(n).padStart(2,'0');
+const today=new Date();const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+dataIn.min=iso(today);const maxD=new Date(today);maxD.setDate(maxD.getDate()+90);dataIn.max=iso(maxD);
+const tipo=()=>form.querySelector('input[name=tipo]:checked').value;
+const radio=n=>form.querySelector(`input[name=${n}]:checked`).value;
+function fillOptions(t,keep){servico.innerHTML=OPTIONS[t].map(v=>`<option>${v}</option>`).join("");if(keep&&OPTIONS[t].includes(keep))servico.value=keep;toggles()}
+function toggles(){$('r-analises').classList.toggle('shut',!(tipo()==='exame'&&/Laborat/.test(servico.value)));$('r-empresa').classList.toggle('shut',tipo()!=='ocupacional')}
+function fmtDate(v){if(!v)return"";const[y,m,d]=v.split('-').map(Number);const s=new Date(y,m-1,d).toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'});return s.charAt(0).toUpperCase()+s.slice(1)}
+const digits=v=>(v||"").replace(/\D/g,"");
+const validDate=()=>!!dataIn.value&&dataIn.value>=dataIn.min&&dataIn.value<=dataIn.max;
+const checks=()=>({data:validDate(),nome:nome.value.trim().length>=2,tel:digits(tel.value).length>=9});
+function message(){
+  const t=tipo(),L=["Olá Medicross! Gostaria de fazer uma marcação.","","Ref.: "+ref,"Tipo: "+KIND[t],"Serviço: "+servico.value];
+  if(t==='exame'&&/Laborat/.test(servico.value)&&analises.value.trim())L.push("Análises: "+analises.value.trim());
+  if(t==='ocupacional'&&empresa.value.trim())L.push("Empresa: "+empresa.value.trim());
+  L.push("Data preferida: "+(fmtDate(dataIn.value)||"-"),"Período: "+radio('periodo'),"Paciente: "+(nome.value.trim()||"-"),"Contacto: "+(tel.value.trim()||"-"),"Primeira vez na clínica: "+radio('primeira'));
+  if(obs.value.trim())L.push("Observações: "+obs.value.trim());
+  L.push("","(Pedido feito no site da Medicross)");return L.join("\n");
+}
+function swap(el,text,empty){const was=el.textContent;el.classList.toggle('empty',!!empty);if(was===text)return;el.textContent=text;
+  if(!REDUCE&&el.animate)el.animate([{opacity:0,transform:'translateY(7px)',filter:'blur(3px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:380,easing:'cubic-bezier(.22,.8,.24,1)'})}
+function update(){
+  const t=tipo(),c=checks();
+  swap($('tk-kind'),KIND[t]);swap($('tk-servico'),servico.value);
+  swap($('tk-data'),c.data?fmtDate(dataIn.value):"por escolher",!c.data);swap($('tk-periodo'),radio('periodo'));
+  swap($('tk-nome'),nome.value.trim()||"por preencher",!nome.value.trim());swap($('tk-tel'),tel.value.trim()||"por preencher",!tel.value.trim());
+  $('fs2').classList.toggle('done',c.data);$('fs3').classList.toggle('done',c.nome&&c.tel);
+  const a=$('sendWa');a.setAttribute('aria-disabled',String(!(c.data&&c.nome&&c.tel)));a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(message());
+}
+function showErrors(){const c=checks();
+  $('f-data').classList.toggle('err',!c.data);$('f-nome').classList.toggle('err',!c.nome);$('f-tel').classList.toggle('err',!c.tel);
+  const first=[!c.data&&dataIn,!c.nome&&nome,!c.tel&&tel].find(Boolean);if(first){first.focus({preventScroll:true});goTo(first.closest('.field'))}
+  return c.data&&c.nome&&c.tel}
+form.addEventListener('change',e=>{if(e.target.name==='tipo')fillOptions(tipo());toggles();update()});
+form.addEventListener('input',e=>{const f=e.target.closest('.field');if(f&&f.classList.contains('err')){const c=checks();
+  if((e.target===dataIn&&c.data)||(e.target===nome&&c.nome)||(e.target===tel&&c.tel))f.classList.remove('err')}update()});
+form.addEventListener('submit',e=>e.preventDefault());
+const st=$('status');
+$('sendWa').addEventListener('click',e=>{update();if(!showErrors()){e.preventDefault();st.style.color='var(--warn)';st.textContent="Faltam dados: veja os campos assinalados."}
+  else{st.style.color='';st.textContent="A abrir o WhatsApp. Toque em Enviar para concluir o pedido."}});
+$('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(message());st.style.color='';st.textContent="Texto copiado. Cole-o no WhatsApp ou num email."}catch(err){st.style.color='var(--warn)';st.textContent="Não foi possível copiar aqui. Use o botão do WhatsApp."}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(!b)return;
+  e.preventDefault();const[t,s]=b.dataset.book.split('|');$('t-'+t).checked=true;fillOptions(t,s);update();goTo('#marcar');
+  const tk=$('ticket');if(!REDUCE&&tk.animate)setTimeout(()=>tk.animate([{transform:'perspective(1100px) rotateY(-16deg) scale(.97)'},{transform:'perspective(1100px) rotateY(0) scale(1)'}],{duration:700,easing:'cubic-bezier(.22,.8,.24,1)'}),900)});
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({ref,tipo:tipo(),servico:servico.value,data:dataIn.value,periodo:radio('periodo'),primeira:radio('primeira'),nome:nome.value,tel:tel.value,obs:obs.value,analises:analises.value,empresa:empresa.value,spec:curSpec,region:curRegion}));
+function start(d){
+  d=d||{};if(d.ref)ref=d.ref;$('tk-ref').textContent=ref;
+  const t=OPTIONS[d.tipo]?d.tipo:'consulta';$('t-'+t).checked=true;fillOptions(t,d.servico);
+  if(d.data)dataIn.value=d.data;['nome','tel','obs','analises','empresa'].forEach(k=>{if(d[k])$(k).value=d[k]});
+  if(d.periodo){const r=[...form.querySelectorAll('input[name=periodo]')].find(x=>x.value===d.periodo);if(r)r.checked=true}
+  if(d.primeira){const r=[...form.querySelectorAll('input[name=primeira]')].find(x=>x.value===d.primeira);if(r)r.checked=true}
+  if(Number.isInteger(d.spec)&&SPECS[d.spec])selectSpec(d.spec,false);
+  if(d.region)setRegion(d.region);
+  update();
+}
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
+
+/* ---------- 3D logo cross (background) ---------- */
+const Scene=(function(){
+  const root=document.documentElement,canvas=$('scene');
+  if(!window.THREE){root.classList.add('no-gl');return null}
+  let renderer;try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){root.classList.add('no-gl');return null}
+  const small=()=>innerWidth<860;const C=h=>new THREE.Color(h).convertSRGBToLinear();
+  let dpr=Math.min(devicePixelRatio||1,small()?1.25:1.5);renderer.setPixelRatio(dpr);
+  renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
+  const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(32,1,.1,100);camera.position.set(0,0,16);
+  const pmrem=new THREE.PMREMGenerator(renderer);const env=new THREE.Scene();
+  const eg=new THREE.SphereGeometry(30,24,12);const cols=[];const top=new THREE.Color('#eaf4ff'),bot=new THREE.Color('#0a2c5c'),tmp=new THREE.Color();
+  for(let i=0;i<eg.attributes.position.count;i++){const y=eg.attributes.position.getY(i)/30;tmp.copy(bot).lerp(top,Math.pow((y+1)/2,.8));cols.push(tmp.r,tmp.g,tmp.b)}
+  eg.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));env.add(new THREE.Mesh(eg,new THREE.MeshBasicMaterial({side:THREE.BackSide,vertexColors:true})));
+  const panel=(w,h,x,y,z,k)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(k,k,k),side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);env.add(m)};
+  panel(16,5,0,14,8,5);panel(5,14,-16,2,6,3);panel(5,10,16,-3,8,2);panel(10,3,0,-10,10,1.2);
+  scene.environment=pmrem.fromScene(env,.03).texture;pmrem.dispose();
+  scene.add(new THREE.AmbientLight(0xffffff,.25));const key=new THREE.DirectionalLight(0xffffff,1.5);key.position.set(4,6,8);scene.add(key);
+  const rim=new THREE.PointLight(0x4aa3ff,2,30);rim.position.set(-6,-3,4);scene.add(rim);
+  function crossShape(arm,len,r){const a=arm/2,L=len/2,P=[[-a,L],[a,L],[a,a],[L,a],[L,-a],[a,-a],[a,-L],[-a,-L],[-a,-a],[-L,-a],[-L,a],[-a,a]];
+    const s=new THREE.Shape(),n=P.length;for(let i=0;i<n;i++){const p=P[i],pr=P[(i-1+n)%n],nx=P[(i+1)%n];
+      const v1=[pr[0]-p[0],pr[1]-p[1]],v2=[nx[0]-p[0],nx[1]-p[1]],l1=Math.hypot(...v1),l2=Math.hypot(...v2);
+      const p1=[p[0]+v1[0]/l1*r,p[1]+v1[1]/l1*r],p2=[p[0]+v2[0]/l2*r,p[1]+v2[1]/l2*r];
+      if(i===0)s.moveTo(p1[0],p1[1]);else s.lineTo(p1[0],p1[1]);s.quadraticCurveTo(p[0],p[1],p2[0],p2[1])}s.closePath();return s}
+  const depth=.6;const cg=new THREE.ExtrudeGeometry(crossShape(1.15,3.5,.24),{depth,bevelEnabled:true,bevelThickness:.14,bevelSize:.11,bevelSegments:5,curveSegments:10});cg.translate(0,0,-depth/2);
+  const cross=new THREE.Mesh(cg,new THREE.MeshPhysicalMaterial({color:C('#145b9c'),metalness:.18,roughness:.2,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:.9}));
+  const R=2.45;const ring=new THREE.Mesh(new THREE.TorusGeometry(R,.065,16,128),new THREE.MeshStandardMaterial({color:0xffffff,metalness:.55,roughness:.18,envMapIntensity:1.4}));
+  const ring2=new THREE.Mesh(new THREE.TorusGeometry(R+.42,.03,10,128),new THREE.MeshStandardMaterial({color:C('#2f7fc1'),metalness:.6,roughness:.25}));
+  const zf=depth/2+.2;function ecgPath(z){const pts=[[-R,0,0],[-1.9,0,z],[-.6,0,z],[-.42,-.12,z],[-.22,.48,z],[.04,-.52,z],[.3,.66,z],[.5,0,z],[1.9,0,z],[R,0,0]].map(p=>new THREE.Vector3(...p));
+    const cp=new THREE.CurvePath();for(let i=0;i<pts.length-1;i++)cp.add(new THREE.LineCurve3(pts[i],pts[i+1]));return cp}
+  const pathF=ecgPath(zf),pathB=ecgPath(-zf);
+  const ecgMat=new THREE.MeshStandardMaterial({color:0xffffff,emissive:C('#bfe0ff'),emissiveIntensity:.6,roughness:.3});
+  const ecgF=new THREE.Mesh(new THREE.TubeGeometry(pathF,180,.045,8,false),ecgMat),ecgB=new THREE.Mesh(new THREE.TubeGeometry(pathB,180,.045,8,false),ecgMat);
+  const ecgCount=ecgF.geometry.index.count;
+  const gc=document.createElement('canvas');gc.width=gc.height=64;const gx=gc.getContext('2d');
+  const grd=gx.createRadialGradient(32,32,0,32,32,32);grd.addColorStop(0,'rgba(255,255,255,1)');grd.addColorStop(.25,'rgba(170,215,255,.8)');grd.addColorStop(1,'rgba(47,127,193,0)');
+  gx.fillStyle=grd;gx.fillRect(0,0,64,64);const glowTex=new THREE.CanvasTexture(gc);
+  const pulse=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));pulse.scale.set(.9,.9,1);
+  const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.3,color:C('#5aa8ec')}));halo.scale.set(8,8,1);halo.position.z=-1.2;
+  const spin=new THREE.Group();spin.add(cross,ring,ring2,ecgF,ecgB,pulse);const logo=new THREE.Group();logo.add(halo,spin);scene.add(logo);
+  const field=new THREE.Group();scene.add(field);const dummy=new THREE.Object3D();
+  const nCells=small()?26:52;
+  const cells=new THREE.InstancedMesh(new THREE.SphereGeometry(1,14,10),new THREE.MeshStandardMaterial({color:C('#9cc8f0'),roughness:.12,metalness:.05,transparent:true,opacity:.55,envMapIntensity:1.2}),nCells);
+  const cellData=[];for(let i=0;i<nCells;i++)cellData.push({x:(Math.random()-.5)*26,y:(Math.random()-.5)*40,z:-2-Math.random()*10,s:.08+Math.random()*.22,p:Math.random()*6.28,sp:.2+Math.random()*.5});field.add(cells);
+  const pillA=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.22}),pillB=new THREE.MeshStandardMaterial({color:C('#1662a0'),roughness:.22});
+  const pCyl=new THREE.CylinderGeometry(.22,.22,.36,18),pCap=new THREE.SphereGeometry(.22,18,10,0,Math.PI*2,0,Math.PI/2);
+  function pill(){const g=new THREE.Group();const c1=new THREE.Mesh(pCyl,pillA);c1.position.y=.18;const c2=new THREE.Mesh(pCyl,pillB);c2.position.y=-.18;
+    const s1=new THREE.Mesh(pCap,pillA);s1.position.y=.36;const s2=new THREE.Mesh(pCap,pillB);s2.position.y=-.36;s2.rotation.x=Math.PI;g.add(c1,c2,s1,s2);return g}
+  const pills=[];for(let i=0;i<(small()?3:6);i++){const p=pill();p.userData={x:(Math.random()-.5)*22,y:(Math.random()-.5)*36,z:-1-Math.random()*6,r:Math.random()*6,sp:.3+Math.random()*.4};p.scale.setScalar(.8+Math.random()*.7);field.add(p);pills.push(p)}
+  const anchorEls=[...document.querySelectorAll('[data-anchor]')];
+  let anchors=[],vw=innerWidth,vh=innerHeight,halfW=1,halfH=1;
+  function measure(){const sy=scrollY;
+    anchors=anchorEls.map(el=>{const sm=small(),sc=parseFloat(sm?el.dataset.scaleM:el.dataset.scale);const r=el.getBoundingClientRect();
+      if(r.width===0||el.offsetParent===null){const s=el.closest('section').getBoundingClientRect();return{x:vw*.86,y:s.top+sy+110,sc}}
+      if(el.dataset.anchorSide==='right'&&!sm)return{x:Math.min(vw-60,r.right+90),y:r.top+sy+60,sc};
+      if(el.dataset.anchorSide==='right')return{x:vw*.88,y:r.top+sy-40,sc};
+      return{x:r.left+r.width/2,y:r.top+sy+r.height/2,sc}})}
+  function resize(){vw=innerWidth;vh=FINE?innerHeight:Math.max(vh,innerHeight);renderer.setSize(vw,vh,false);camera.aspect=vw/vh;camera.updateProjectionMatrix();
+    halfH=Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*camera.position.z;halfW=halfH*camera.aspect;measure()}
+  vh=innerHeight;resize();
+  let rt;let lastW=innerWidth;
+  addEventListener('resize',()=>{if(!FINE&&innerWidth===lastW){measure();return}lastW=innerWidth;clearTimeout(rt);rt=setTimeout(resize,120)});
+  new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(measure,80)}).observe(document.body);
+  addEventListener('load',measure);if(document.fonts)document.fonts.ready.then(measure);
+  const toWorld=(sx,sy)=>[(sx/vw*2-1)*halfW,-(sy/vh*2-1)*halfH];
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;const outExpo=t=>t>=1?1:1-Math.pow(2,-10*t);
+  let mx=0,my=0,tmx=0,tmy=0;if(FINE)addEventListener('pointermove',e=>{tmx=e.clientX/vw-.5;tmy=e.clientY/vh-.5},{passive:true});
+  const cur={x:0,y:0,s:1,rot:0};let first=true,t=0,intro=REDUCE?1:0,introStart=performance.now(),lastScroll=scrollY,vel=0;
+  let fAcc=0,fN=0,warm=0;
+  function adapt(dt){warm+=dt;if(warm<2)return;fAcc+=dt;fN++;if(fN>=90){const avg=fAcc/fN;fAcc=0;fN=0;if(avg>1/48){
+    if(dpr>1){dpr=Math.max(1,dpr-.25);renderer.setPixelRatio(dpr);renderer.setSize(vw,vh,false)}else if(cells.count>16){cells.count=Math.floor(cells.count*.6)}
+    else if(cross.material.clearcoat>0){cross.material.clearcoat=0;cross.material.needsUpdate=true}}}}
+  function frame(dt,scroll){
+    t+=REDUCE?0:dt;if(intro<1)intro=Math.min(1,(performance.now()-introStart)/1900);const ie=outExpo(intro);
+    const centre=scroll+vh*.5;let A,B,k=0,seg=0;
+    if(centre<=anchors[0].y){A=B=anchors[0]}else if(centre>=anchors[anchors.length-1].y){A=B=anchors[anchors.length-1];seg=anchors.length-1}
+    else for(let i=0;i<anchors.length-1;i++){if(centre>=anchors[i].y&&centre<=anchors[i+1].y){A=anchors[i];B=anchors[i+1];k=ease((centre-A.y)/(B.y-A.y));seg=i;break}}
+    if(!A){A=B=anchors[0]}
+    const sx=A.x+(B.x-A.x)*k,syDoc=A.y+(B.y-A.y)*k,sc=A.sc+(B.sc-A.sc)*k;const[wx,wy]=toWorld(sx,syDoc-scroll);
+    const f=first||REDUCE?1:1-Math.pow(.0009,dt);first=false;cur.x+=(wx-cur.x)*f;cur.y+=(wy-cur.y)*f;cur.s+=(sc-cur.s)*f;
+    cur.rot+=((seg+k)*Math.PI-cur.rot)*(REDUCE?1:1-Math.pow(.004,dt));
+    logo.position.set(cur.x,cur.y,0);logo.scale.setScalar(cur.s*(.55+.45*ie));
+    vel+=(scroll-lastScroll)*.0006;lastScroll=scroll;vel*=Math.pow(.05,dt);
+    mx+=(tmx-mx)*(1-Math.pow(.02,dt));my+=(tmy-my)*(1-Math.pow(.02,dt));
+    spin.rotation.y=cur.rot+Math.sin(t*.5)*.3+mx*.5+vel*4+(1-ie)*Math.PI*2.4;spin.rotation.x=Math.cos(t*.4)*.1+my*.3+(1-ie)*.6;
+    ring.rotation.y=t*.6;ring2.rotation.x=t*.45;ring2.rotation.y=-t*.3;ring.scale.setScalar(.4+.6*ie);ring2.scale.setScalar(.2+.8*outExpo(Math.max(0,intro*1.3-.3)));
+    const draw=Math.min(1,Math.max(0,intro*1.6-.5));const dc=Math.floor(ecgCount*draw/6)*6;ecgF.geometry.setDrawRange(0,dc);ecgB.geometry.setDrawRange(0,dc);
+    const beat=(t*1.1)%1;const bpm=Math.exp(-Math.pow((beat-.08)/.05,2))+.6*Math.exp(-Math.pow((beat-.25)/.05,2));
+    ecgMat.emissiveIntensity=.5+bpm*2.2;halo.material.opacity=(.22+bpm*.22)*ie;cross.scale.setScalar(1+bpm*.022);
+    const pp=pathF.getPointAt(Math.min(.998,(t*.35)%1));if(pp)pulse.position.copy(pp);pulse.material.opacity=(.55+bpm*.45)*draw;
+    const sy=scroll*.006;
+    for(let i=0;i<cells.count;i++){const c=cellData[i];let y=c.y+Math.sin(t*c.sp+c.p)*.4+sy*(1-c.z*.05);y=((y+20)%40+40)%40-20;
+      dummy.position.set(c.x+Math.cos(t*c.sp*.7+c.p)*.3,y,c.z);dummy.rotation.set(0,0,0);dummy.scale.setScalar(c.s*ie);dummy.updateMatrix();cells.setMatrixAt(i,dummy.matrix)}
+    cells.instanceMatrix.needsUpdate=true;
+    for(const p of pills){const u=p.userData;let y=u.y+sy*1.2+Math.sin(t*u.sp+u.r)*.3;y=((y+18)%36+36)%36-18;p.position.set(u.x,y,u.z);p.rotation.set(t*u.sp+u.r,t*u.sp*.6,u.r)}
+    field.position.x=-mx*.8;field.position.y=my*.6;
+    renderer.render(scene,camera);adapt(dt);
+  }
+  return{frame};
+})();
+
+/* ---------- one loop ---------- */
+let last=performance.now(),running=true;
+function tick(now){if(!running)return;const dt=Math.min((now-last)/1000,.05);last=now;
+  if(lenis)lenis.raf(now);const scroll=lenis?lenis.animatedScroll:scrollY;stepTilts(dt);
+  if(Scene)try{Scene.frame(dt,scroll)}catch(e){console.error(e)}requestAnimationFrame(tick)}
+document.addEventListener('visibilitychange',()=>{running=!document.hidden;if(running){last=performance.now();requestAnimationFrame(tick)}});
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
